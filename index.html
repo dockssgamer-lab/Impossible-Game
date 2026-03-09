@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Jogo Versão Final</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    canvas { background: #000; display: block; margin: auto; }
+    /* iframe do YouTube escondido */
+    #ytplayer { width:1px; height:1px; position:absolute; left:-100px; top:-100px; }
+    /* Botão para tocar música */
+    #playButton {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 50px;
+      height: 50px;
+      font-size: 24px;
+      background: rgba(255,255,255,0.8);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game" width="360" height="640"></canvas>
+
+  <!-- Botão para iniciar a música -->
+  <button id="playButton">▶️</button>
+
+  <!-- YouTube iframe invisível -->
+  <iframe id="ytplayer"
+    src="https://www.youtube.com/embed/NE6F3snu_OE?enablejsapi=1&autoplay=0&loop=1&playlist=NE6F3snu_OE"
+    frameborder="0" allow="autoplay"></iframe>
+
+  <!-- Biblioteca da API do YouTube -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <!-- Scripts do jogo -->
+  <script src="js/utils.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/enemies.js"></script>
+  <script src="js/ataque.js"></script>
+  <script src="js/vida.js"></script>
+  <script src="js/boss.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    let playerYT;
+    function onYouTubeIframeAPIReady() {
+      playerYT = new YT.Player('ytplayer');
+    }
+
+    const playButton = document.getElementById("playButton");
+
+    // Quando tocar no botão, começa a música
+    playButton.addEventListener("click", ()=>{
+      if(playerYT) playerYT.playVideo();
+      playButton.style.display = "none"; // esconde o botão depois
+    });
+  </script>
+</body>
+</html>
